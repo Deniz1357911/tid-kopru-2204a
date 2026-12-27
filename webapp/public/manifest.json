@@ -1,0 +1,19 @@
+{
+  "name": "TİD-Köprü — Çevrimdışı Türk İşaret Dili Çeviri Asistanı",
+  "short_name": "TİD-Köprü",
+  "description": "İşitme engelli bireyler için kamu kurumları ve acil durumlarda internet bağlantısı olmadan çalışan gerçek zamanlı Türk İşaret Dili (TİD) çeviri asistanı. TÜBİTAK 2204-A Prototipi.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

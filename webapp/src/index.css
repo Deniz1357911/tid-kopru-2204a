@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --surface-page: #F6F5F1;
+    --surface-card: #FFFFFF;
+    --ink-primary: #0F172A;
+    --ink-muted: #475569;
+    --accent-civic: #0F766E;
+    --accent-urgent: #DC2626;
+    --accent-nmm: #B45309;
+  }
+
+  html {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #0F766E;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

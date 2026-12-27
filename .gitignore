@@ -1,0 +1,19 @@
+# Node & Vite build outputs
+webapp/node_modules/
+webapp/dist/
+*.log
+
+# Large runtime WASM & .task binaries (auto-synced via `npm install` or bundled in GitHub Release)
+webapp/public/wasm/
+webapp/public/ort/
+webapp/public/models/*.task
+
+# Compiled release artifacts (distributed via GitHub Releases)
+release_assets/
+installer/*.exe
+
+# Python / OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

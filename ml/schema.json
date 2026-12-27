@@ -1,0 +1,49 @@
+{
+  "project": "TİD-Köprü: Türk İşaret Dili Gerçek Zamanlı ve Çevrimdışı Çeviri Asistanı",
+  "version": "1.0.0",
+  "feature_contract": {
+    "sequence_length": 30,
+    "feature_dim": 158,
+    "fps_target": 15,
+    "layout": [
+      { "name": "left_hand", "start": 0, "end": 63, "desc": "21 landmarks x (x,y,z), wrist-centered & middle-MCP normalized" },
+      { "name": "right_hand", "start": 63, "end": 126, "desc": "21 landmarks x (x,y,z), wrist-centered & middle-MCP normalized" },
+      { "name": "hand_spatial", "start": 126, "end": 134, "desc": "[left_present, right_present, lw_x_rel, lw_y_rel, lw_z_rel, rw_x_rel, rw_y_rel, rw_z_rel]" },
+      { "name": "nmm_signals", "start": 134, "end": 140, "desc": "[brow_raise_L, brow_raise_R, brow_furrow, mouth_open, mouth_stretch, eye_squint]" },
+      { "name": "head_pose", "start": 140, "end": 143, "desc": "[head_pitch, head_yaw, head_roll]" },
+      { "name": "face_key_landmarks", "start": 143, "end": 158, "desc": "5 key points x (x,y,z): brow_center, lip_top, lip_bottom, chin, nose_tip" }
+    ]
+  },
+  "classes": [
+    { "id": 0, "autsl_id": 211, "gloss": "YARDIM", "tr": "Yardım", "en": "help", "category": "acil", "nmm_hint": "urgent" },
+    { "id": 1, "autsl_id": 1, "gloss": "ACELE", "tr": "Acil / Acele", "en": "hurry", "category": "acil", "nmm_hint": "urgent" },
+    { "id": 2, "autsl_id": 52, "gloss": "DOKTOR", "tr": "Doktor", "en": "doctor", "category": "acil", "nmm_hint": "neutral" },
+    { "id": 3, "autsl_id": 83, "gloss": "HASTANE", "tr": "Hastane", "en": "hospital", "category": "acil", "nmm_hint": "neutral" },
+    { "id": 4, "autsl_id": 82, "gloss": "HASTA", "tr": "Hasta", "en": "ill", "category": "acil", "nmm_hint": "pain" },
+    { "id": 5, "autsl_id": 96, "gloss": "ILAC", "tr": "İlaç", "en": "medicine", "category": "acil", "nmm_hint": "neutral" },
+    { "id": 6, "autsl_id": 58, "gloss": "ECZANE", "tr": "Eczane", "en": "pharmacy", "category": "acil", "nmm_hint": "neutral" },
+    { "id": 7, "autsl_id": 108, "gloss": "KAZA", "tr": "Kaza", "en": "accident", "category": "acil", "nmm_hint": "urgent" },
+    { "id": 8, "autsl_id": 162, "gloss": "POLIS", "tr": "Polis", "en": "police", "category": "acil", "nmm_hint": "urgent" },
+    { "id": 9, "autsl_id": 192, "gloss": "TEHLIKE", "tr": "Tehlike", "en": "danger", "category": "acil", "nmm_hint": "urgent" },
+    { "id": 10, "autsl_id": 95, "gloss": "IGNE", "tr": "İğne / Enjeksiyon", "en": "needle", "category": "acil", "nmm_hint": "pain" },
+    { "id": 11, "autsl_id": 210, "gloss": "YARABANDI", "tr": "Yara Bandı / Pansuman", "en": "band-aid", "category": "acil", "nmm_hint": "neutral" },
+    { "id": 12, "autsl_id": 112, "gloss": "KIMLIK", "tr": "Kimlik", "en": "identity", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 13, "autsl_id": 29, "gloss": "BEKLEMEK", "tr": "Beklemek", "en": "wait", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 14, "autsl_id": 33, "gloss": "BILGI_VERMEK", "tr": "Bilgi Vermek / Danışma", "en": "inform", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 15, "autsl_id": 51, "gloss": "DEVLET", "tr": "Devlet / Kamu", "en": "government", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 16, "autsl_id": 134, "gloss": "MUDUR", "tr": "Müdür / Yetkili", "en": "manager", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 17, "autsl_id": 154, "gloss": "PARA", "tr": "Para / Ödeme", "en": "money", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 18, "autsl_id": 193, "gloss": "TELEFON", "tr": "Telefon", "en": "telephone", "category": "kamu", "nmm_hint": "neutral" },
+    { "id": 19, "autsl_id": 200, "gloss": "TUVALET", "tr": "Tuvalet", "en": "toilet", "category": "kamu", "nmm_hint": "question" },
+    { "id": 20, "autsl_id": 173, "gloss": "SELAM", "tr": "Merhaba / Selam", "en": "hi", "category": "iletisim", "nmm_hint": "neutral" },
+    { "id": 21, "autsl_id": 196, "gloss": "TESEKKUR", "tr": "Teşekkür Ederim", "en": "thanks", "category": "iletisim", "nmm_hint": "neutral" },
+    { "id": 22, "autsl_id": 65, "gloss": "EVET", "tr": "Evet", "en": "yes", "category": "iletisim", "nmm_hint": "affirmative" },
+    { "id": 23, "autsl_id": 86, "gloss": "HAYIR", "tr": "Hayır", "en": "no", "category": "iletisim", "nmm_hint": "negative" },
+    { "id": 24, "autsl_id": 138, "gloss": "NEREDE", "tr": "Nerede?", "en": "where", "category": "iletisim", "nmm_hint": "question" },
+    { "id": 25, "autsl_id": 136, "gloss": "NASIL", "tr": "Nasıl?", "en": "how", "category": "iletisim", "nmm_hint": "question" },
+    { "id": 26, "autsl_id": 30, "gloss": "BEN", "tr": "Ben", "en": "I", "category": "iletisim", "nmm_hint": "neutral" },
+    { "id": 27, "autsl_id": 186, "gloss": "TAMAM", "tr": "Tamam / Anladım", "en": "okay", "category": "iletisim", "nmm_hint": "affirmative" },
+    { "id": 28, "autsl_id": 204, "gloss": "VAR", "tr": "Var", "en": "existing", "category": "iletisim", "nmm_hint": "affirmative" },
+    { "id": 29, "autsl_id": 220, "gloss": "YOK", "tr": "Yok", "en": "absent", "category": "iletisim", "nmm_hint": "negative" }
+  ]
+}
