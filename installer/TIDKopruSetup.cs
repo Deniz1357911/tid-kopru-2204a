@@ -305,9 +305,24 @@ namespace TidKopruSetup
             Log("Dosyalar çıkartılıyor (MediaPipe WASM, ONNX Runtime, TID-TinyFormer ve arayüz)...");
             await Task.Run(() =>
             {
-                string distPath = Path.Combine(installDir, "dist");
-                if (Directory.Exists(distPath)) Directory.Delete(distPath, true);
-                ZipFile.ExtractToDirectory(zipPath, installDir);
+                using (var archive = ZipFile.OpenRead(zipPath))
+                {
+                    foreach (var entry in archive.Entries)
+                    {
+                        string destPath = Path.GetFullPath(Path.Combine(installDir, entry.FullName));
+                        if (!destPath.StartsWith(Path.GetFullPath(installDir), StringComparison.OrdinalIgnoreCase))
+                            continue;
+                        if (string.IsNullOrEmpty(entry.Name))
+                        {
+                            Directory.CreateDirectory(destPath);
+                        }
+                        else
+                        {
+                            Directory.CreateDirectory(Path.GetDirectoryName(destPath));
+                            entry.ExtractToFile(destPath, true);
+                        }
+                    }
+                }
             });
             SetProgress(78);
 
@@ -333,6 +348,7 @@ namespace TidKopruSetup
             {
                 Log("Git bulunamadı. winget ile otomatik kuruluyor...");
                 await RunShellAsync("winget", "install --id Git.Git -e --source winget --accept-source-agreements --accept-package-agreements", installDir);
+                RefreshEnvironmentPath();
             }
             SetProgress(20);
 
@@ -340,6 +356,7 @@ namespace TidKopruSetup
             {
                 Log("Node.js bulunamadı. winget ile otomatik kuruluyor...");
                 await RunShellAsync("winget", "install --id OpenJS.NodeJS.LTS -e --source winget --accept-source-agreements --accept-package-agreements", installDir);
+                RefreshEnvironmentPath();
             }
             SetProgress(35);
 
@@ -405,6 +422,13 @@ namespace TidKopruSetup
                 };
                 await wc.DownloadFileTaskAsync(new Uri(url), dest);
             }
+        }
+
+        private static void RefreshEnvironmentPath()
+        {
+            string machinePath = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Machine) ?? "";
+            string userPath = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.User) ?? "";
+            Environment.SetEnvironmentVariable("Path", machinePath + ";" + userPath, EnvironmentVariableTarget.Process);
         }
 
         private bool CommandExists(string exe, string args)
